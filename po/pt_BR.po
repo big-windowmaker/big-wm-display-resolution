@@ -12,6 +12,30 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Never"
+msgstr "Nunca"
+
+#, python-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d hora"
+msgstr[1] "%d horas"
+
+#, python-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minuto"
+msgstr[1] "%d minutos"
+
+msgid "default"
+msgstr "padrão"
+
+#, python-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d segundo"
+msgstr[1] "%d segundos"
+
 msgid "Landscape"
 msgstr "Paisagem"
 
@@ -96,6 +120,12 @@ msgstr "Os monitores conectados mudaram (agora %d); a janela foi atualizada e as
 #, python-format
 msgid "The connected monitors changed (%d now); the window was updated."
 msgstr "Os monitores conectados mudaram (agora %d); a janela foi atualizada."
+
+msgid "Monitors"
+msgstr "Monitores"
+
+msgid "Inactivity"
+msgstr "Inatividade"
 
 msgid "Profile:"
 msgstr "Perfil:"
@@ -189,6 +219,59 @@ msgstr "Fechar"
 
 msgid "Apply"
 msgstr "Aplicar"
+
+msgid "Screen lock"
+msgstr "Bloqueio da tela"
+
+msgid "Lock after:"
+msgstr "Bloquear após:"
+
+msgid "Time without using the keyboard, the mouse or the gamepad. On X11 the monitor also turns off at this time; \"Never\" keeps the session unlocked and the monitor on. Applies at once, in both sessions."
+msgstr "Tempo sem usar o teclado, o mouse ou o controle. No X11 o monitor também desliga neste tempo; \"Nunca\" deixa a sessão sem bloquear e o monitor ligado. Vale na hora, nas duas sessões."
+
+msgid "Keep the screen on"
+msgstr "Manter a tela ligada"
+
+msgid "While a video or a game asks for it"
+msgstr "Enquanto um vídeo ou um jogo pedir"
+
+msgid "Programs such as Steam, games, Firefox, Chromium, VLC and mpv ask the session to keep the screen on while they play (org.freedesktop.ScreenSaver). The request ends when the program stops or closes."
+msgstr "Programas como a Steam, jogos, Firefox, Chromium, VLC e mpv pedem à sessão para manter a tela ligada enquanto reproduzem (org.freedesktop.ScreenSaver). O pedido acaba quando o programa para ou fecha."
+
+msgid "Using a gamepad (joystick) counts as activity"
+msgstr "Usar o controle (joystick) conta como atividade"
+
+msgid "A button, the D-pad, a stick or a trigger keeps the screen on for 30 seconds, for games played in a window and emulators. The gamepad is only read, never grabbed: the game keeps working as usual."
+msgstr "Um botão, o direcional, um analógico ou um gatilho mantém a tela ligada por 30 segundos, para jogos em janela e emuladores. O controle só é lido, nunca capturado: o jogo continua funcionando normalmente."
+
+msgid "When the video stops or the gamepad rests, the time above starts counting from zero: the screen does not lock right away."
+msgstr "Quando o vídeo para ou o controle fica parado, o tempo acima começa a contar do zero: a tela não bloqueia na hora."
+
+msgid "Now"
+msgstr "Agora"
+
+msgid "Refresh"
+msgstr "Atualizar"
+
+msgid "Locks after 10 minutes; videos, games and the gamepad keep the screen on"
+msgstr "Bloqueia após 10 minutos; vídeos, jogos e o controle mantêm a tela ligada"
+
+#, python-format
+msgid "Could not save %(file)s: %(error)s"
+msgstr "Não foi possível gravar %(file)s: %(error)s"
+
+msgid "The inactivity service (big-wm-idle) is not running in this session: the lock time applies on Wayland, but videos, games and the gamepad only keep the screen on after the next login."
+msgstr "O serviço de inatividade (big-wm-idle) não está rodando nesta sessão: o tempo do bloqueio vale no Wayland, mas vídeos, jogos e o controle só mantêm a tela ligada depois do próximo login."
+
+msgid "Requests from programs are ignored (option above turned off)."
+msgstr "Os pedidos dos programas são ignorados (opção acima desligada)."
+
+msgid "No program is asking to keep the screen on."
+msgstr "Nenhum programa está pedindo para manter a tela ligada."
+
+#, python-format
+msgid "Keeping the screen on for: %s"
+msgstr "Mantendo a tela ligada para: %s"
 
 msgid "Current configuration"
 msgstr "Configuração atual"

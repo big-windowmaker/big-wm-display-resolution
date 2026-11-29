@@ -42,6 +42,7 @@
 | **Volta segura** | Aplicar sempre pergunta "Manter estas configurações de monitores?" e volta sozinho em 15 s, por um processo vigia separado, mesmo se a janela travar. |
 | **Perfis** | Um perfil por conjunto de monitores, aplicado no login e quando o conjunto muda, por eventos (XRandR ou compositor), sem polling. Quando os monitores voltam um de cada vez, o conjunto parcial usa os lugares do perfil, e a janela aberta acompanha. |
 | **Migração** | Lê, sem executar, os scripts do ARandR (`~/.screenlayout/*.sh`) e o `OutputState.plist` do wlmaker. |
+| **Inatividade** | Aba própria: o tempo até bloquear a tela (1 minuto a 2 horas, ou nunca), vídeos e jogos que pedem a tela ligada e o controle (joystick) como atividade. Grava `~/.config/big-wm/idle.conf`, lido na hora pelo `big-wm-idle` (pacote `big-wm-lockscreen`) e pelo wlmaker, nas duas sessões; a aba mostra quem está segurando a tela agora. |
 | **No estilo da sessão** | Acompanha o modo claro ou escuro do Big WindowMaker; barras de rolagem do WINGs; a roda do mouse não muda valores por acidente. |
 
 ## Capturas
