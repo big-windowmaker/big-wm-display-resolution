@@ -27,14 +27,14 @@ msgid_plural "%d minutes"
 msgstr[0] "%d minuto"
 msgstr[1] "%d minutos"
 
-msgid "default"
-msgstr "padrão"
-
 #, python-format
 msgid "%d second"
 msgid_plural "%d seconds"
 msgstr[0] "%d segundo"
 msgstr[1] "%d segundos"
+
+msgid "default"
+msgstr "padrão"
 
 msgid "Landscape"
 msgstr "Paisagem"
@@ -220,20 +220,44 @@ msgstr "Fechar"
 msgid "Apply"
 msgstr "Aplicar"
 
-msgid "Screen lock"
-msgstr "Bloqueio da tela"
+msgid "When the computer is not in use"
+msgstr "Quando o computador não está em uso"
 
-msgid "Lock after:"
-msgstr "Bloquear após:"
+msgid "Turn the monitor off after:"
+msgstr "Desligar o monitor após:"
 
-msgid "Time without using the keyboard, the mouse or the gamepad. On X11 the monitor also turns off at this time; \"Never\" keeps the session unlocked and the monitor on. Applies at once, in both sessions."
-msgstr "Tempo sem usar o teclado, o mouse ou o controle. No X11 o monitor também desliga neste tempo; \"Nunca\" deixa a sessão sem bloquear e o monitor ligado. Vale na hora, nas duas sessões."
+msgid "The monitor turns off; moving the mouse or typing turns it back on."
+msgstr "O monitor desliga; mexer o mouse ou digitar o liga de novo."
 
-msgid "Dim the screen gradually in the last 30 seconds"
-msgstr "Escurecer a tela aos poucos nos últimos 30 segundos"
+msgid "Lock the screen after:"
+msgstr "Bloquear a tela após:"
 
-msgid "A warning before the lock: the screen dims little by little and moving the mouse, typing or using the gamepad brings the brightness back at once, without locking."
-msgstr "Um aviso antes do bloqueio: a tela escurece aos poucos e mexer o mouse, digitar ou usar o controle traz o brilho de volta na hora, sem bloquear."
+msgid "The session locks and asks for the password, before or after the monitor turns off."
+msgstr "A sessão bloqueia e pede a senha, antes ou depois de o monitor desligar."
+
+msgid "Suspend the computer after:"
+msgstr "Suspender o computador após:"
+
+msgid "The computer sleeps (the same as Suspend in the menu); a key or the power button wakes it up."
+msgstr "O computador dorme (o mesmo que Suspender no menu); uma tecla ou o botão de energia o acorda."
+
+msgid "This computer cannot suspend (or the system does not allow it)."
+msgstr "Este computador não pode suspender (ou o sistema não permite)."
+
+msgid "Dim the screen gradually before, for"
+msgstr "Escurecer a tela aos poucos antes, por"
+
+msgid "A warning before the first of the three: the screen dims little by little and moving the mouse, typing or using the gamepad brings the brightness back at once."
+msgstr "Um aviso antes do primeiro dos três: a tela escurece aos poucos e mexer o mouse, digitar ou usar o controle traz o brilho de volta na hora."
+
+msgid "Lock the screen when the computer suspends"
+msgstr "Bloquear a tela quando o computador suspender"
+
+msgid "By the menu, by closing the lid, by the power button or after the time above: on waking up, the password is asked for."
+msgstr "Pelo menu, ao fechar a tampa, pelo botão de energia ou depois do tempo acima: ao acordar, a senha é pedida."
+
+msgid "Time without using the keyboard, the mouse or the gamepad. Applies at once, in both sessions."
+msgstr "Tempo sem usar o teclado, o mouse ou o controle. Vale na hora, nas duas sessões."
 
 msgid "Keep the screen on"
 msgstr "Manter a tela ligada"
@@ -259,8 +283,8 @@ msgstr "Agora"
 msgid "Refresh"
 msgstr "Atualizar"
 
-msgid "Locks after 10 minutes, dimming the screen first; videos, games and the gamepad keep the screen on"
-msgstr "Bloqueia após 10 minutos, escurecendo a tela antes; vídeos, jogos e o controle mantêm a tela ligada"
+msgid "The monitor turns off and the screen locks after 10 minutes, dimming first; no automatic suspend; videos, games and the gamepad keep the screen on"
+msgstr "O monitor desliga e a tela bloqueia após 10 minutos, escurecendo antes; sem suspender sozinho; vídeos, jogos e o controle mantêm a tela ligada"
 
 #, python-format
 msgid "Could not save %(file)s: %(error)s"

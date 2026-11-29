@@ -114,19 +114,20 @@ CSS = """
 """
 
 # Aba Inatividade: rótulos dos tempos do bloqueio.
-def lock_after_text(seconds):
+def lock_after_text(seconds, default=None):
     if seconds == 0:
-        return _("Never")
-    if seconds % 3600 == 0:
+        text = _("Never")
+    elif seconds % 3600 == 0:
         n = seconds // 3600
-        return P_("%d hour", "%d hours", n) % n
-    if seconds % 60 == 0:
+        text = P_("%d hour", "%d hours", n) % n
+    elif seconds % 60 == 0:
         n = seconds // 60
         text = P_("%d minute", "%d minutes", n) % n
-        if seconds == idle.DEFAULTS["LockAfter"]:
-            text += "  — " + _("default")
-        return text
-    return P_("%d second", "%d seconds", seconds) % seconds
+    else:
+        text = P_("%d second", "%d seconds", seconds) % seconds
+    if seconds == (idle.DEFAULTS["LockAfter"] if default is None else default):
+        text += "  — " + _("default")
+    return text
 
 
 ORIENTATIONS = (
@@ -244,7 +245,8 @@ class MainWindow(Gtk.ApplicationWindow):
         self._notice = None             # aviso do hotplug, até a próxima edição
         self._build()
         for w in (self.profile_combo, self.monitor_combo, self.use_combo, self.res_combo, self.rate_combo,
-                  self.scale_combo, self.orient_combo, self.spin_x, self.spin_y, self.idle_combo):
+                  self.scale_combo, self.orient_combo, self.spin_x, self.spin_y, self.idle_combo,
+                  self.combo_screen_off, self.combo_suspend, self.combo_fade):
             nextscroll.guard_wheel(w)
         self.connect("key-press-event", self._on_key)
         # Monitor ligado, desligado ou reconfigurado por outro programa (o
@@ -595,34 +597,68 @@ class MainWindow(Gtk.ApplicationWindow):
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         page.set_border_width(8)
 
-        frame = Gtk.Frame(label=_("Screen lock"))
+        frame = Gtk.Frame(label=_("When the computer is not in use"))
         grid = Gtk.Grid(row_spacing=6, column_spacing=6)
         grid.set_border_width(6)
         frame.add(grid)
         page.pack_start(frame, False, False, 0)
-        self.idle_combo = Gtk.ComboBoxText()
-        for seconds in idle.choices(self.idle_conf["LockAfter"]):
-            self.idle_combo.append(str(seconds), lock_after_text(seconds))
-        self.idle_combo.set_active_id(str(self.idle_conf["LockAfter"]))
-        self.idle_combo.connect("changed", self._on_idle_changed)
-        grid.attach(self._key(_("Lock after:")), 0, 0, 1, 1)
-        grid.attach(self.idle_combo, 1, 0, 1, 1)
+
+        def time_combo(key, base, row, label, tooltip):
+            combo = Gtk.ComboBoxText()
+            for seconds in idle.choices(self.idle_conf[key], base):
+                combo.append(str(seconds), lock_after_text(seconds, idle.DEFAULTS[key]))
+            combo.set_active_id(str(self.idle_conf[key]))
+            combo.set_tooltip_text(tooltip)
+            combo.connect("changed", self._on_idle_changed)
+            grid.attach(self._key(label), 0, row, 1, 1)
+            grid.attach(combo, 1, row, 1, 1)
+            return combo
+
+        self.combo_screen_off = time_combo(
+            "ScreenOff", idle.CHOICES, 0, _("Turn the monitor off after:"),
+            _("The monitor turns off; moving the mouse or typing turns it back on."))
+        self.idle_combo = time_combo(
+            "LockAfter", idle.CHOICES, 1, _("Lock the screen after:"),
+            _("The session locks and asks for the password, before or after the monitor turns off."))
+        self.combo_suspend = time_combo(
+            "SuspendAfter", idle.SUSPEND_CHOICES, 2, _("Suspend the computer after:"),
+            _("The computer sleeps (the same as Suspend in the menu); a key or the power button wakes it up."))
+        self.can_suspend = idle.can_suspend()
+        if self.can_suspend is False:
+            self.combo_suspend.set_sensitive(False)
+            self.combo_suspend.set_tooltip_text(_("This computer cannot suspend (or the system does not allow it)."))
+
+        fade_row = Gtk.Box(spacing=6)
+        self.chk_fade = Gtk.CheckButton(label=_("Dim the screen gradually before, for"))
+        self.chk_fade.set_tooltip_text(_("A warning before the first of the three: the screen dims little by little "
+                                         "and moving the mouse, typing or using the gamepad brings the brightness "
+                                         "back at once."))
+        self.chk_fade.set_active(self.idle_conf["Fade"])
+        self.chk_fade.connect("toggled", self._on_idle_changed)
+        fade_row.pack_start(self.chk_fade, False, False, 0)
+        self.combo_fade = Gtk.ComboBoxText()
+        for seconds in idle.choices(self.idle_conf["FadeSeconds"], idle.FADE_CHOICES):
+            self.combo_fade.append(str(seconds), lock_after_text(seconds, idle.DEFAULTS["FadeSeconds"]))
+        self.combo_fade.set_active_id(str(self.idle_conf["FadeSeconds"]))
+        self.combo_fade.connect("changed", self._on_idle_changed)
+        fade_row.pack_start(self.combo_fade, False, False, 0)
+        grid.attach(fade_row, 0, 3, 2, 1)
+
+        self.chk_lock_suspend = Gtk.CheckButton(label=_("Lock the screen when the computer suspends"))
+        self.chk_lock_suspend.set_tooltip_text(_("By the menu, by closing the lid, by the power button or after "
+                                                 "the time above: on waking up, the password is asked for."))
+        self.chk_lock_suspend.set_active(self.idle_conf["LockOnSuspend"])
+        self.chk_lock_suspend.connect("toggled", self._on_idle_changed)
+        grid.attach(self.chk_lock_suspend, 0, 4, 2, 1)
+
         lock_note = Gtk.Label(xalign=0)
         lock_note.get_style_context().add_class("small")
         lock_note.set_line_wrap(True)
         lock_note.set_max_width_chars(70)
-        lock_note.set_text(_("Time without using the keyboard, the mouse or the gamepad. On X11 the monitor "
-                             "also turns off at this time; \"Never\" keeps the session unlocked and the monitor on. "
-                             "Applies at once, in both sessions."))
-        grid.attach(lock_note, 0, 1, 2, 1)
-        self.chk_fade = Gtk.CheckButton(label=_("Dim the screen gradually in the last 30 seconds"))
-        self.chk_fade.set_tooltip_text(_("A warning before the lock: the screen dims little by little and "
-                                         "moving the mouse, typing or using the gamepad brings the brightness "
-                                         "back at once, without locking."))
-        self.chk_fade.set_active(self.idle_conf["Fade"])
-        self.chk_fade.set_sensitive(self.idle_conf["LockAfter"] != 0)
-        self.chk_fade.connect("toggled", self._on_idle_changed)
-        grid.attach(self.chk_fade, 0, 2, 2, 1)
+        lock_note.set_text(_("Time without using the keyboard, the mouse or the gamepad. Applies at once, in both "
+                             "sessions."))
+        grid.attach(lock_note, 0, 5, 2, 1)
+        self._idle_sensitivity()
 
         frame = Gtk.Frame(label=_("Keep the screen on"))
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
@@ -668,8 +704,9 @@ class MainWindow(Gtk.ApplicationWindow):
 
         row = Gtk.Box(spacing=6)
         self.btn_idle_defaults = Gtk.Button(label=_("Defaults"))
-        self.btn_idle_defaults.set_tooltip_text(_("Locks after 10 minutes, dimming the screen first; videos, "
-                                                  "games and the gamepad keep the screen on"))
+        self.btn_idle_defaults.set_tooltip_text(_("The monitor turns off and the screen locks after 10 minutes, "
+                                                  "dimming first; no automatic suspend; videos, games and the "
+                                                  "gamepad keep the screen on"))
         self.btn_idle_defaults.connect("clicked", self._on_idle_defaults)
         row.pack_start(self.btn_idle_defaults, False, False, 0)
         page.pack_start(row, False, False, 0)
@@ -683,16 +720,25 @@ class MainWindow(Gtk.ApplicationWindow):
         if not monitors:
             self._refresh_idle_status()
 
+    def _idle_sensitivity(self):
+        """O escurecimento só com algum evento (e a duração com ele ligado)."""
+        any_event = any(int(c.get_active_id() or 0) for c in (self.combo_screen_off, self.idle_combo,
+                                                             self.combo_suspend))
+        self.chk_fade.set_sensitive(any_event)
+        self.combo_fade.set_sensitive(any_event and self.chk_fade.get_active())
+
     def _on_idle_changed(self, *_a):
         if self._idle_loading:
             return
+        self._idle_sensitivity()
         conf = dict(self.idle_conf)
-        conf["LockAfter"] = int(self.idle_combo.get_active_id() or idle.DEFAULTS["LockAfter"])
+        for key, combo in (("ScreenOff", self.combo_screen_off), ("LockAfter", self.idle_combo),
+                           ("SuspendAfter", self.combo_suspend), ("FadeSeconds", self.combo_fade)):
+            conf[key] = int(combo.get_active_id() or idle.DEFAULTS[key])
+        conf["Fade"] = self.chk_fade.get_active()
+        conf["LockOnSuspend"] = self.chk_lock_suspend.get_active()
         conf["Inhibit"] = self.chk_inhibit.get_active()
         conf["Gamepad"] = self.chk_gamepad.get_active()
-        conf["Fade"] = self.chk_fade.get_active()
-        # Sem bloqueio não há o que avisar.
-        self.chk_fade.set_sensitive(conf["LockAfter"] != 0)
         try:
             idle.save(conf)
         except (OSError, ValueError) as e:
@@ -705,10 +751,14 @@ class MainWindow(Gtk.ApplicationWindow):
     def _on_idle_defaults(self, _b):
         self._idle_loading = True
         d = idle.DEFAULTS
+        self.combo_screen_off.set_active_id(str(d["ScreenOff"]))
         self.idle_combo.set_active_id(str(d["LockAfter"]))
+        self.combo_suspend.set_active_id(str(d["SuspendAfter"]))
+        self.combo_fade.set_active_id(str(d["FadeSeconds"]))
+        self.chk_fade.set_active(d["Fade"])
+        self.chk_lock_suspend.set_active(d["LockOnSuspend"])
         self.chk_inhibit.set_active(d["Inhibit"])
         self.chk_gamepad.set_active(d["Gamepad"])
-        self.chk_fade.set_active(d["Fade"])
         self._idle_loading = False
         self._on_idle_changed()
 
