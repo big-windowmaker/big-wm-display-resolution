@@ -229,6 +229,9 @@ msgstr "Desligar o monitor após:"
 msgid "The monitor turns off; moving the mouse or typing turns it back on."
 msgstr "O monitor desliga; mexer o mouse ou digitar o liga de novo."
 
+msgid "Applies to the X11 session. On Wayland the monitor stays on: the compositor treats a monitor turned off as unplugged."
+msgstr "Vale na sessão X11. No Wayland o monitor fica ligado: o compositor trata um monitor desligado como desconectado."
+
 msgid "Lock the screen after:"
 msgstr "Bloquear a tela após:"
 

@@ -7,7 +7,9 @@ atividade; 0 é nunca):
 
     [Idle]
     LockAfter=600       bloquear a tela
-    ScreenOff=600       desligar o monitor (sem a chave: o mesmo do bloqueio)
+    ScreenOff=600       desligar o monitor, só no X11 (sem a chave: o mesmo do
+                        bloqueio; no Wayland um monitor desligado some, como
+                        desconectado, e ele fica ligado)
     SuspendAfter=0      suspender o computador
     Fade=true           escurecer a tela aos poucos antes do primeiro evento
     FadeSeconds=30      por quanto tempo
@@ -15,8 +17,8 @@ atividade; 0 é nunca):
     Gamepad=true        o controle (joystick) conta como atividade
     Inhibit=true        vídeos e jogos que pedem mantêm a tela ligada
 
-Quem lê: o big-wm-idle (pacote big-wm-lockscreen) cuida do monitor, do
-escurecimento, da suspensão e, no X11, do bloqueio; atende os pedidos dos
+Quem lê: o big-wm-idle (pacote big-wm-lockscreen) cuida do escurecimento,
+da suspensão e, no X11, do monitor e do bloqueio; atende os pedidos dos
 programas (org.freedesktop.ScreenSaver) e conta o controle nas duas sessões.
 O wlmaker lê o LockAfter pelo ScreenLock.SettingsFile; o big-wm-lock, o
 LockOnSuspend. Todos releem o arquivo quando ele muda: gravar já aplica, sem

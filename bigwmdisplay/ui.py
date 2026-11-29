@@ -617,6 +617,11 @@ class MainWindow(Gtk.ApplicationWindow):
         self.combo_screen_off = time_combo(
             "ScreenOff", idle.CHOICES, 0, _("Turn the monitor off after:"),
             _("The monitor turns off; moving the mouse or typing turns it back on."))
+        if backendmod.session_type() == "wayland":
+            # No wlroots um monitor desligado some (é tratado como
+            # desconectado): no Wayland ele fica ligado; o tempo vale no X11.
+            self.combo_screen_off.set_tooltip_text(_("Applies to the X11 session. On Wayland the monitor stays on: "
+                                                     "the compositor treats a monitor turned off as unplugged."))
         self.idle_combo = time_combo(
             "LockAfter", idle.CHOICES, 1, _("Lock the screen after:"),
             _("The session locks and asks for the password, before or after the monitor turns off."))

@@ -172,6 +172,7 @@ T = {
  "By the menu, by closing the lid, by the power button or after the time above: on waking up, the password is asked for.": "Pelo menu, ao fechar a tampa, pelo botão de energia ou depois do tempo acima: ao acordar, a senha é pedida.",
  "Time without using the keyboard, the mouse or the gamepad. Applies at once, in both sessions.": "Tempo sem usar o teclado, o mouse ou o controle. Vale na hora, nas duas sessões.",
  "The monitor turns off and the screen locks after 10 minutes, dimming first; no automatic suspend; videos, games and the gamepad keep the screen on": "O monitor desliga e a tela bloqueia após 10 minutos, escurecendo antes; sem suspender sozinho; vídeos, jogos e o controle mantêm a tela ligada",
+ "Applies to the X11 session. On Wayland the monitor stays on: the compositor treats a monitor turned off as unplugged.": "Vale na sessão X11. No Wayland o monitor fica ligado: o compositor trata um monitor desligado como desconectado.",
  "Keep the screen on": "Manter a tela ligada",
  "While a video or a game asks for it": "Enquanto um vídeo ou um jogo pedir",
  "Programs such as Steam, games, Firefox, Chromium, VLC and mpv ask the session to keep the screen on while they play (org.freedesktop.ScreenSaver). The request ends when the program stops or closes.": "Programas como a Steam, jogos, Firefox, Chromium, VLC e mpv pedem à sessão para manter a tela ligada enquanto reproduzem (org.freedesktop.ScreenSaver). O pedido acaba quando o programa para ou fecha.",
