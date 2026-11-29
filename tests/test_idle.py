@@ -9,32 +9,33 @@ from bigwmdisplay import idle
 
 
 def test_defaults_without_file(tmp_path):
-    assert idle.load(str(tmp_path / "nada.conf")) == {"LockAfter": 600, "Gamepad": True, "Inhibit": True}
+    assert idle.load(str(tmp_path / "nada.conf")) == {"LockAfter": 600, "Gamepad": True, "Inhibit": True, "Fade": True}
 
 
 def test_round_trip(tmp_path):
     path = str(tmp_path / "big-wm" / "idle.conf")
-    idle.save({"LockAfter": 1800, "Gamepad": False, "Inhibit": True}, path)
+    idle.save({"LockAfter": 1800, "Gamepad": False, "Inhibit": True, "Fade": False}, path)
     # O formato que o big-wm-idle e o wlmaker (LockAfter=) leem.
     with open(path, encoding="utf-8") as f:
-        assert f.read() == "[Idle]\nLockAfter=1800\nGamepad=false\nInhibit=true\n"
-    assert idle.load(path) == {"LockAfter": 1800, "Gamepad": False, "Inhibit": True}
+        assert f.read() == "[Idle]\nLockAfter=1800\nGamepad=false\nInhibit=true\nFade=false\n"
+    assert idle.load(path) == {"LockAfter": 1800, "Gamepad": False, "Inhibit": True, "Fade": False}
     # Sem sobras do arquivo temporário (gravação renomeando por cima).
     assert os.listdir(os.path.dirname(path)) == ["idle.conf"]
 
 
 def test_never(tmp_path):
     path = str(tmp_path / "idle.conf")
-    idle.save({"LockAfter": 0, "Gamepad": True, "Inhibit": False}, path)
+    idle.save({"LockAfter": 0, "Gamepad": True, "Inhibit": False, "Fade": True}, path)
     assert idle.load(path)["LockAfter"] == 0
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("LockAfter=-5\nGamepad=talvez\n", {"LockAfter": 600, "Gamepad": True, "Inhibit": True}),
-    ("LockAfter=abc\nInhibit=0\n", {"LockAfter": 600, "Gamepad": True, "Inhibit": False}),
-    ("LockAfter=99999999\n", {"LockAfter": 600, "Gamepad": True, "Inhibit": True}),
-    ("# LockAfter=60\n[Idle]\n LockAfter = 60\n", {"LockAfter": 600, "Gamepad": True, "Inhibit": True}),
-    ("LockAfter=120\r\nGamepad=FALSE\r\n", {"LockAfter": 120, "Gamepad": False, "Inhibit": True}),
+    ("LockAfter=-5\nGamepad=talvez\n", {"LockAfter": 600, "Gamepad": True, "Inhibit": True, "Fade": True}),
+    ("LockAfter=abc\nInhibit=0\n", {"LockAfter": 600, "Gamepad": True, "Inhibit": False, "Fade": True}),
+    ("LockAfter=99999999\n", {"LockAfter": 600, "Gamepad": True, "Inhibit": True, "Fade": True}),
+    ("# LockAfter=60\n[Idle]\n LockAfter = 60\n", {"LockAfter": 600, "Gamepad": True, "Inhibit": True, "Fade": True}),
+    ("Fade=0\n", {"LockAfter": 600, "Gamepad": True, "Inhibit": True, "Fade": False}),
+    ("LockAfter=120\r\nGamepad=FALSE\r\n", {"LockAfter": 120, "Gamepad": False, "Inhibit": True, "Fade": True}),
 ])
 def test_bad_or_odd_values(tmp_path, text, expected):
     path = tmp_path / "idle.conf"
@@ -60,6 +61,12 @@ def test_conf_path_follows_xdg(monkeypatch, tmp_path):
 
 
 def test_inhibitors_without_service(monkeypatch):
-    # Sem barramento: o serviço "não está rodando", sem exceção.
-    monkeypatch.setenv("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent")
+    # Sem barramento: o serviço "não está rodando", sem exceção. (Trocar o
+    # DBUS_SESSION_BUS_ADDRESS não basta: o Gio guarda a conexão da sessão
+    # já aberta no processo, e um big-wm-idle de verdade responderia.)
+    from gi.repository import Gio, GLib
+
+    def no_bus(*_a):
+        raise GLib.Error("sem barramento")
+    monkeypatch.setattr(Gio, "bus_get_sync", no_bus)
     assert idle.inhibitors(timeout_ms=200) is None

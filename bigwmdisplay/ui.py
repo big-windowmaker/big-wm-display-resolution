@@ -615,6 +615,14 @@ class MainWindow(Gtk.ApplicationWindow):
                              "also turns off at this time; \"Never\" keeps the session unlocked and the monitor on. "
                              "Applies at once, in both sessions."))
         grid.attach(lock_note, 0, 1, 2, 1)
+        self.chk_fade = Gtk.CheckButton(label=_("Dim the screen gradually in the last 30 seconds"))
+        self.chk_fade.set_tooltip_text(_("A warning before the lock: the screen dims little by little and "
+                                         "moving the mouse, typing or using the gamepad brings the brightness "
+                                         "back at once, without locking."))
+        self.chk_fade.set_active(self.idle_conf["Fade"])
+        self.chk_fade.set_sensitive(self.idle_conf["LockAfter"] != 0)
+        self.chk_fade.connect("toggled", self._on_idle_changed)
+        grid.attach(self.chk_fade, 0, 2, 2, 1)
 
         frame = Gtk.Frame(label=_("Keep the screen on"))
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
@@ -660,8 +668,8 @@ class MainWindow(Gtk.ApplicationWindow):
 
         row = Gtk.Box(spacing=6)
         self.btn_idle_defaults = Gtk.Button(label=_("Defaults"))
-        self.btn_idle_defaults.set_tooltip_text(_("Locks after 10 minutes; videos, games and the gamepad keep "
-                                                  "the screen on"))
+        self.btn_idle_defaults.set_tooltip_text(_("Locks after 10 minutes, dimming the screen first; videos, "
+                                                  "games and the gamepad keep the screen on"))
         self.btn_idle_defaults.connect("clicked", self._on_idle_defaults)
         row.pack_start(self.btn_idle_defaults, False, False, 0)
         page.pack_start(row, False, False, 0)
@@ -682,6 +690,9 @@ class MainWindow(Gtk.ApplicationWindow):
         conf["LockAfter"] = int(self.idle_combo.get_active_id() or idle.DEFAULTS["LockAfter"])
         conf["Inhibit"] = self.chk_inhibit.get_active()
         conf["Gamepad"] = self.chk_gamepad.get_active()
+        conf["Fade"] = self.chk_fade.get_active()
+        # Sem bloqueio não há o que avisar.
+        self.chk_fade.set_sensitive(conf["LockAfter"] != 0)
         try:
             idle.save(conf)
         except (OSError, ValueError) as e:
@@ -697,6 +708,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.idle_combo.set_active_id(str(d["LockAfter"]))
         self.chk_inhibit.set_active(d["Inhibit"])
         self.chk_gamepad.set_active(d["Gamepad"])
+        self.chk_fade.set_active(d["Fade"])
         self._idle_loading = False
         self._on_idle_changed()
 

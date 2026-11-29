@@ -229,6 +229,12 @@ msgstr "Bloquear após:"
 msgid "Time without using the keyboard, the mouse or the gamepad. On X11 the monitor also turns off at this time; \"Never\" keeps the session unlocked and the monitor on. Applies at once, in both sessions."
 msgstr "Tempo sem usar o teclado, o mouse ou o controle. No X11 o monitor também desliga neste tempo; \"Nunca\" deixa a sessão sem bloquear e o monitor ligado. Vale na hora, nas duas sessões."
 
+msgid "Dim the screen gradually in the last 30 seconds"
+msgstr "Escurecer a tela aos poucos nos últimos 30 segundos"
+
+msgid "A warning before the lock: the screen dims little by little and moving the mouse, typing or using the gamepad brings the brightness back at once, without locking."
+msgstr "Um aviso antes do bloqueio: a tela escurece aos poucos e mexer o mouse, digitar ou usar o controle traz o brilho de volta na hora, sem bloquear."
+
 msgid "Keep the screen on"
 msgstr "Manter a tela ligada"
 
@@ -253,8 +259,8 @@ msgstr "Agora"
 msgid "Refresh"
 msgstr "Atualizar"
 
-msgid "Locks after 10 minutes; videos, games and the gamepad keep the screen on"
-msgstr "Bloqueia após 10 minutos; vídeos, jogos e o controle mantêm a tela ligada"
+msgid "Locks after 10 minutes, dimming the screen first; videos, games and the gamepad keep the screen on"
+msgstr "Bloqueia após 10 minutos, escurecendo a tela antes; vídeos, jogos e o controle mantêm a tela ligada"
 
 #, python-format
 msgid "Could not save %(file)s: %(error)s"

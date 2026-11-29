@@ -7,6 +7,7 @@ Um arquivo só para as duas sessões, ~/.config/big-wm/idle.conf:
     LockAfter=600   segundos sem atividade até bloquear (0: nunca)
     Gamepad=true    o controle (joystick) conta como atividade
     Inhibit=true    vídeos e jogos que pedem mantêm a tela ligada
+    Fade=true       a tela escurece aos poucos nos 30 s antes de bloquear
 
 Quem lê: o big-wm-idle (pacote big-wm-lockscreen) aplica o tempo ao
 protetor de tela e ao DPMS do X11, atende os pedidos dos programas
@@ -21,7 +22,7 @@ import tempfile
 # Tempos oferecidos (segundos); 0 é nunca. Outro valor gravado à mão aparece
 # também na lista.
 CHOICES = (60, 120, 300, 600, 900, 1200, 1800, 2700, 3600, 7200, 0)
-DEFAULTS = {"LockAfter": 600, "Gamepad": True, "Inhibit": True}
+DEFAULTS = {"LockAfter": 600, "Gamepad": True, "Inhibit": True, "Fade": True}
 MAX_SECONDS = 2000000  # o big-wm-idle e o wlmaker recusam acima disto
 
 BUS_NAME = "org.freedesktop.ScreenSaver"
@@ -62,7 +63,7 @@ def load(path=None):
                 continue
             if 0 <= n < MAX_SECONDS:
                 conf["LockAfter"] = n
-        elif key in ("Gamepad", "Inhibit"):
+        elif key in ("Gamepad", "Inhibit", "Fade"):
             conf[key] = _bool(value, DEFAULTS[key])
     return conf
 
@@ -76,10 +77,11 @@ def save(conf, path=None):
     lock_after = int(conf.get("LockAfter", DEFAULTS["LockAfter"]))
     if not 0 <= lock_after < MAX_SECONDS:
         raise ValueError("LockAfter fora do intervalo: %d" % lock_after)
-    text = "[Idle]\nLockAfter=%d\nGamepad=%s\nInhibit=%s\n" % (
+    text = "[Idle]\nLockAfter=%d\nGamepad=%s\nInhibit=%s\nFade=%s\n" % (
         lock_after,
         "true" if conf.get("Gamepad", True) else "false",
         "true" if conf.get("Inhibit", True) else "false",
+        "true" if conf.get("Fade", True) else "false",
     )
     fd, tmp = tempfile.mkstemp(dir=directory, prefix=".idle.conf.")
     try:
