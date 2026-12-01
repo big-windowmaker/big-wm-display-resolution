@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-wm-display-resolution\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 23:04-0300\n"
+"POT-Creation-Date: 2026-11-29 07:24-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,293 +18,470 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: bigwmdisplay/ui.py:104
+#: bigwmdisplay/ui.py:119
+msgid "Never"
+msgstr ""
+
+#: bigwmdisplay/ui.py:122
+#, python-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: bigwmdisplay/ui.py:125
+#, python-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: bigwmdisplay/ui.py:127
+#, python-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: bigwmdisplay/ui.py:129
+msgid "default"
+msgstr ""
+
+#: bigwmdisplay/ui.py:134
 msgid "Landscape"
 msgstr ""
 
-#: bigwmdisplay/ui.py:105
+#: bigwmdisplay/ui.py:135
 msgid "Portrait (rotated left)"
 msgstr ""
 
-#: bigwmdisplay/ui.py:106
+#: bigwmdisplay/ui.py:136
 msgid "Landscape (upside down)"
 msgstr ""
 
-#: bigwmdisplay/ui.py:107
+#: bigwmdisplay/ui.py:137
 msgid "Portrait (rotated right)"
 msgstr ""
 
-#: bigwmdisplay/ui.py:129
+#: bigwmdisplay/ui.py:159
 msgid "At least one monitor must stay on."
 msgstr ""
 
-#: bigwmdisplay/ui.py:130
+#: bigwmdisplay/ui.py:160
 #, python-format
 msgid "%(name)s has no resolution."
 msgstr ""
 
-#: bigwmdisplay/ui.py:131
+#: bigwmdisplay/ui.py:161
 #, python-format
 msgid "%(name)s does not announce the mode %(mode)s."
 msgstr ""
 
-#: bigwmdisplay/ui.py:132
+#: bigwmdisplay/ui.py:162
 #, python-format
 msgid "%(name)s does not support this orientation."
 msgstr ""
 
-#: bigwmdisplay/ui.py:133
+#: bigwmdisplay/ui.py:163
 #, python-format
 msgid "%(name)s: per-monitor scale does not exist on X11."
 msgstr ""
 
-#: bigwmdisplay/ui.py:134
+#: bigwmdisplay/ui.py:164
 #, python-format
 msgid "%(name)s: the scale must be between 1 and 3."
 msgstr ""
 
-#: bigwmdisplay/ui.py:135
+#: bigwmdisplay/ui.py:165
 #, python-format
 msgid "%(name)s mirrors a monitor that is off or is itself a mirror."
 msgstr ""
 
-#: bigwmdisplay/ui.py:136
+#: bigwmdisplay/ui.py:166
 #, python-format
 msgid "%(name)s and %(source)s need the same resolution to mirror."
 msgstr ""
 
-#: bigwmdisplay/ui.py:137
+#: bigwmdisplay/ui.py:167
 #, python-format
 msgid "%(a)s and %(b)s overlap."
 msgstr ""
 
-#: bigwmdisplay/ui.py:138
+#: bigwmdisplay/ui.py:168
 msgid "The monitors must touch each other: there is a gap between them."
 msgstr ""
 
-#: bigwmdisplay/ui.py:139
+#: bigwmdisplay/ui.py:169
 msgid "Negative positions are not allowed."
 msgstr ""
 
-#: bigwmdisplay/ui.py:140
+#: bigwmdisplay/ui.py:170
 #, python-format
 msgid ""
 "The arrangement (%(w)dx%(h)d) exceeds the maximum screen size "
 "(%(mw)dx%(mh)d)."
 msgstr ""
 
-#: bigwmdisplay/ui.py:141
+#: bigwmdisplay/ui.py:171
 msgid "Only one monitor can be the primary one."
 msgstr ""
 
-#: bigwmdisplay/ui.py:154
+#: bigwmdisplay/ui.py:184
 #, python-format
 msgid "%.2f Hz"
 msgstr ""
 
-#: bigwmdisplay/ui.py:154 bigwmdisplay/ui.py:782 bigwmdisplay/ui.py:783
+#: bigwmdisplay/ui.py:184 bigwmdisplay/ui.py:1015 bigwmdisplay/ui.py:1016
 msgid "unknown"
 msgstr ""
 
-#: bigwmdisplay/ui.py:169 bigwmdisplay/ui.py:651
+#: bigwmdisplay/ui.py:199 bigwmdisplay/ui.py:884
 msgid "recommended"
 msgstr ""
 
-#: bigwmdisplay/ui.py:242 bigwmdisplay/ui.py:309
+#: bigwmdisplay/ui.py:274 bigwmdisplay/ui.py:341
 #, python-format
 msgid "Could not read the monitors: %s"
 msgstr ""
 
-#: bigwmdisplay/ui.py:322
+#: bigwmdisplay/ui.py:354
 msgid ""
 "The monitors were reconfigured by another program; your changes were kept "
 "and not applied yet."
 msgstr ""
 
-#: bigwmdisplay/ui.py:329
+#: bigwmdisplay/ui.py:361
 #, python-format
 msgid ""
 "The connected monitors changed (%d now); the window was updated and the "
 "changes not applied were discarded."
 msgstr ""
 
-#: bigwmdisplay/ui.py:332
+#: bigwmdisplay/ui.py:364
 #, python-format
 msgid "The connected monitors changed (%d now); the window was updated."
 msgstr ""
 
-#: bigwmdisplay/ui.py:367
+#: bigwmdisplay/ui.py:395
+msgid "Monitors"
+msgstr ""
+
+#: bigwmdisplay/ui.py:396
+msgid "Inactivity"
+msgstr ""
+
+#: bigwmdisplay/ui.py:407
 msgid "Profile:"
 msgstr ""
 
-#: bigwmdisplay/ui.py:372
+#: bigwmdisplay/ui.py:412
 msgid "Save as…"
 msgstr ""
 
-#: bigwmdisplay/ui.py:374
+#: bigwmdisplay/ui.py:414
 msgid "Rename…"
 msgstr ""
 
-#: bigwmdisplay/ui.py:376 bigwmdisplay/ui.py:1097
+#: bigwmdisplay/ui.py:416 bigwmdisplay/ui.py:1330
 msgid "Delete"
 msgstr ""
 
-#: bigwmdisplay/ui.py:391
+#: bigwmdisplay/ui.py:431
 msgid "Identify"
 msgstr ""
 
-#: bigwmdisplay/ui.py:392
+#: bigwmdisplay/ui.py:432
 msgid "Shows the name of each monitor on its screen"
 msgstr ""
 
-#: bigwmdisplay/ui.py:394
+#: bigwmdisplay/ui.py:434
 msgid "Side by side"
 msgstr ""
 
-#: bigwmdisplay/ui.py:395
+#: bigwmdisplay/ui.py:435
 msgid "Arranges the monitors in a row, left to right, aligned at the top"
 msgstr ""
 
-#: bigwmdisplay/ui.py:397
+#: bigwmdisplay/ui.py:437 bigwmdisplay/ui.py:711
 msgid "Defaults"
 msgstr ""
 
-#: bigwmdisplay/ui.py:398
+#: bigwmdisplay/ui.py:438
 msgid "All monitors on, at their native resolution, side by side"
 msgstr ""
 
-#: bigwmdisplay/ui.py:412 bigwmdisplay/ui.py:691
+#: bigwmdisplay/ui.py:452 bigwmdisplay/ui.py:924
 msgid "Monitor"
 msgstr ""
 
-#: bigwmdisplay/ui.py:421
+#: bigwmdisplay/ui.py:461
 msgid "Monitor:"
 msgstr ""
 
-#: bigwmdisplay/ui.py:425
+#: bigwmdisplay/ui.py:465
 msgid "On"
 msgstr ""
 
-#: bigwmdisplay/ui.py:427
+#: bigwmdisplay/ui.py:467
 msgid "Primary monitor"
 msgstr ""
 
-#: bigwmdisplay/ui.py:435
+#: bigwmdisplay/ui.py:475
 msgid "Use:"
 msgstr ""
 
-#: bigwmdisplay/ui.py:441
+#: bigwmdisplay/ui.py:481
 msgid "Resolution:"
 msgstr ""
 
-#: bigwmdisplay/ui.py:447
+#: bigwmdisplay/ui.py:487
 msgid "Refresh rate:"
 msgstr ""
 
-#: bigwmdisplay/ui.py:458
+#: bigwmdisplay/ui.py:498
 msgid "Scale:"
 msgstr ""
 
-#: bigwmdisplay/ui.py:468
+#: bigwmdisplay/ui.py:508
 msgid "Mirror image (reflect)"
 msgstr ""
 
-#: bigwmdisplay/ui.py:470
+#: bigwmdisplay/ui.py:510
 msgid "Orientation:"
 msgstr ""
 
-#: bigwmdisplay/ui.py:486
+#: bigwmdisplay/ui.py:526
 msgid "Position:"
 msgstr ""
 
-#: bigwmdisplay/ui.py:490
+#: bigwmdisplay/ui.py:530
 msgid "Variable refresh rate (VRR / Adaptive Sync)"
 msgstr ""
 
-#: bigwmdisplay/ui.py:496
+#: bigwmdisplay/ui.py:536
 msgid "VRR:"
 msgstr ""
 
-#: bigwmdisplay/ui.py:505
+#: bigwmdisplay/ui.py:545
 msgid "HDR:"
 msgstr ""
 
-#: bigwmdisplay/ui.py:508
+#: bigwmdisplay/ui.py:548
 msgid "Information"
 msgstr ""
 
-#: bigwmdisplay/ui.py:514
+#: bigwmdisplay/ui.py:554
 msgid "EDID"
 msgstr ""
 
-#: bigwmdisplay/ui.py:537
+#: bigwmdisplay/ui.py:577
 msgid "Reset"
 msgstr ""
 
-#: bigwmdisplay/ui.py:538
+#: bigwmdisplay/ui.py:578
 msgid "Discards the changes not yet applied"
 msgstr ""
 
-#: bigwmdisplay/ui.py:541
+#: bigwmdisplay/ui.py:581
 msgid "About"
 msgstr ""
 
-#: bigwmdisplay/ui.py:544
+#: bigwmdisplay/ui.py:584
 msgid "Close"
 msgstr ""
 
-#: bigwmdisplay/ui.py:546
+#: bigwmdisplay/ui.py:586
 msgid "Apply"
 msgstr ""
 
-#: bigwmdisplay/ui.py:589
-msgid "Current configuration"
+#: bigwmdisplay/ui.py:600
+msgid "When the computer is not in use"
 msgstr ""
 
-#: bigwmdisplay/ui.py:590
-msgid "Defaults (all on, side by side)"
-msgstr ""
-
-#: bigwmdisplay/ui.py:594
-msgid "Saved automatically"
+#: bigwmdisplay/ui.py:618
+msgid "Turn the monitor off after:"
 msgstr ""
 
 #: bigwmdisplay/ui.py:619
+msgid "The monitor turns off; moving the mouse or typing turns it back on."
+msgstr ""
+
+#: bigwmdisplay/ui.py:623
+msgid ""
+"Applies to the X11 session. On Wayland the monitor stays on: the compositor "
+"treats a monitor turned off as unplugged."
+msgstr ""
+
+#: bigwmdisplay/ui.py:626
+msgid "Lock the screen after:"
+msgstr ""
+
+#: bigwmdisplay/ui.py:627
+msgid ""
+"The session locks and asks for the password, before or after the monitor "
+"turns off."
+msgstr ""
+
+#: bigwmdisplay/ui.py:629
+msgid "Suspend the computer after:"
+msgstr ""
+
+#: bigwmdisplay/ui.py:630
+msgid ""
+"The computer sleeps (the same as Suspend in the menu); a key or the power "
+"button wakes it up."
+msgstr ""
+
+#: bigwmdisplay/ui.py:634
+msgid "This computer cannot suspend (or the system does not allow it)."
+msgstr ""
+
+#: bigwmdisplay/ui.py:637
+msgid "Dim the screen gradually before, for"
+msgstr ""
+
+#: bigwmdisplay/ui.py:638
+msgid ""
+"A warning before the first of the three: the screen dims little by little "
+"and moving the mouse, typing or using the gamepad brings the brightness back "
+"at once."
+msgstr ""
+
+#: bigwmdisplay/ui.py:652
+msgid "Lock the screen when the computer suspends"
+msgstr ""
+
+#: bigwmdisplay/ui.py:653
+msgid ""
+"By the menu, by closing the lid, by the power button or after the time "
+"above: on waking up, the password is asked for."
+msgstr ""
+
+#: bigwmdisplay/ui.py:663
+msgid ""
+"Time without using the keyboard, the mouse or the gamepad. Applies at once, "
+"in both sessions."
+msgstr ""
+
+#: bigwmdisplay/ui.py:668
+msgid "Keep the screen on"
+msgstr ""
+
+#: bigwmdisplay/ui.py:673
+msgid "While a video or a game asks for it"
+msgstr ""
+
+#: bigwmdisplay/ui.py:674
+msgid ""
+"Programs such as Steam, games, Firefox, Chromium, VLC and mpv ask the "
+"session to keep the screen on while they play (org.freedesktop.ScreenSaver). "
+"The request ends when the program stops or closes."
+msgstr ""
+
+#: bigwmdisplay/ui.py:680
+msgid "Using a gamepad (joystick) counts as activity"
+msgstr ""
+
+#: bigwmdisplay/ui.py:681
+msgid ""
+"A button, the D-pad, a stick or a trigger keeps the screen on for 30 "
+"seconds, for games played in a window and emulators. The gamepad is only "
+"read, never grabbed: the game keeps working as usual."
+msgstr ""
+
+#: bigwmdisplay/ui.py:691
+msgid ""
+"When the video stops or the gamepad rests, the time above starts counting "
+"from zero: the screen does not lock right away."
+msgstr ""
+
+#: bigwmdisplay/ui.py:695
+msgid "Now"
+msgstr ""
+
+#: bigwmdisplay/ui.py:705
+msgid "Refresh"
+msgstr ""
+
+#: bigwmdisplay/ui.py:712
+msgid ""
+"The monitor turns off and the screen locks after 10 minutes, dimming first; "
+"no automatic suspend; videos, games and the gamepad keep the screen on"
+msgstr ""
+
+#: bigwmdisplay/ui.py:750
+#, python-format
+msgid "Could not save %(file)s: %(error)s"
+msgstr ""
+
+#: bigwmdisplay/ui.py:773
+msgid ""
+"The inactivity service (big-wm-idle) is not running in this session: the "
+"lock time applies on Wayland, but videos, games and the gamepad only keep "
+"the screen on after the next login."
+msgstr ""
+
+#: bigwmdisplay/ui.py:777
+msgid "Requests from programs are ignored (option above turned off)."
+msgstr ""
+
+#: bigwmdisplay/ui.py:779
+msgid "No program is asking to keep the screen on."
+msgstr ""
+
+#: bigwmdisplay/ui.py:782
+#, python-format
+msgid "Keeping the screen on for: %s"
+msgstr ""
+
+#: bigwmdisplay/ui.py:822
+msgid "Current configuration"
+msgstr ""
+
+#: bigwmdisplay/ui.py:823
+msgid "Defaults (all on, side by side)"
+msgstr ""
+
+#: bigwmdisplay/ui.py:827
+msgid "Saved automatically"
+msgstr ""
+
+#: bigwmdisplay/ui.py:852
 msgid ""
 "On Wayland, wlmaker has no configurable primary monitor: the first one in "
 "the arrangement holds the Dock."
 msgstr ""
 
-#: bigwmdisplay/ui.py:622
+#: bigwmdisplay/ui.py:855
 msgid "Panels, the Dock and new windows prefer this monitor"
 msgstr ""
 
-#: bigwmdisplay/ui.py:625
+#: bigwmdisplay/ui.py:858
 msgid "Extend the desktop"
 msgstr ""
 
-#: bigwmdisplay/ui.py:628
+#: bigwmdisplay/ui.py:861
 #, python-format
 msgid "Mirror %s"
 msgstr ""
 
-#: bigwmdisplay/ui.py:665
+#: bigwmdisplay/ui.py:898
 msgid ""
 "Fractional scales reach applications that support fractional-scale; the "
 "others are drawn at 1× and enlarged."
 msgstr ""
 
-#: bigwmdisplay/ui.py:671
+#: bigwmdisplay/ui.py:904
 msgid ""
 "X11 has no per-monitor scale (xrandr --scale only stretches the picture). "
 "Use the GTK/Qt scale for larger text."
 msgstr ""
 
-#: bigwmdisplay/ui.py:680
+#: bigwmdisplay/ui.py:913
 msgid "This monitor's driver does not offer reflection"
 msgstr ""
 
-#: bigwmdisplay/ui.py:699
+#: bigwmdisplay/ui.py:932
 #, python-format
 msgid ""
 "Changes not applied yet. Apply asks for confirmation and goes back to the "
@@ -315,7 +492,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: bigwmdisplay/ui.py:719
+#: bigwmdisplay/ui.py:952
 #, python-format
 msgid ""
 "%d monitor connected. No saved configuration for this monitor yet: the one "
@@ -326,7 +503,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: bigwmdisplay/ui.py:723
+#: bigwmdisplay/ui.py:956
 #, python-format
 msgid ""
 "%d monitor connected. This configuration is restored at login and whenever "
@@ -337,256 +514,256 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: bigwmdisplay/ui.py:732
+#: bigwmdisplay/ui.py:965
 #, python-format
 msgid "The EDID declares %d–%d Hz."
 msgstr ""
 
-#: bigwmdisplay/ui.py:734
+#: bigwmdisplay/ui.py:967
 msgid "FreeSync block present."
 msgstr ""
 
-#: bigwmdisplay/ui.py:738
+#: bigwmdisplay/ui.py:971
 msgid ""
 "The driver does not report whether this output supports VRR (no vrr_capable "
 "property)."
 msgstr ""
 
-#: bigwmdisplay/ui.py:740
+#: bigwmdisplay/ui.py:973
 msgid "The driver reports this output as VRR capable."
 msgstr ""
 
-#: bigwmdisplay/ui.py:742
+#: bigwmdisplay/ui.py:975
 msgid "The driver reports this output as not VRR capable."
 msgstr ""
 
-#: bigwmdisplay/ui.py:743
+#: bigwmdisplay/ui.py:976
 msgid ""
 "On X11 VRR is a driver option (Option \"VariableRefresh\" in xorg.conf), not "
 "a per-monitor setting."
 msgstr ""
 
-#: bigwmdisplay/ui.py:749
+#: bigwmdisplay/ui.py:982
 msgid ""
 "The compositor does not report adaptive sync (output management older than "
 "version 4)."
 msgstr ""
 
-#: bigwmdisplay/ui.py:759
+#: bigwmdisplay/ui.py:992
 msgid ""
 "Adaptive sync is on and cannot be changed: the compositor refused the change "
 "in a test of this output."
 msgstr ""
 
-#: bigwmdisplay/ui.py:762
+#: bigwmdisplay/ui.py:995
 msgid ""
 "Adaptive sync is off and cannot be changed: the compositor refused the "
 "change in a test of this output."
 msgstr ""
 
-#: bigwmdisplay/ui.py:766
+#: bigwmdisplay/ui.py:999
 #, python-format
 msgid "The monitor declares HDR (%s)."
 msgstr ""
 
-#: bigwmdisplay/ui.py:768
+#: bigwmdisplay/ui.py:1001
 msgid "The monitor does not declare HDR in its EDID."
 msgstr ""
 
-#: bigwmdisplay/ui.py:770
+#: bigwmdisplay/ui.py:1003
 msgid "No EDID: HDR capability unknown."
 msgstr ""
 
-#: bigwmdisplay/ui.py:772
+#: bigwmdisplay/ui.py:1005
 msgid "X11 has no HDR output."
 msgstr ""
 
-#: bigwmdisplay/ui.py:774
+#: bigwmdisplay/ui.py:1007
 msgid ""
 "wlmaker does not drive HDR outputs, and output management has no HDR "
 "setting: there is nothing to turn on here."
 msgstr ""
 
-#: bigwmdisplay/ui.py:782
+#: bigwmdisplay/ui.py:1015
 msgid "Manufacturer"
 msgstr ""
 
-#: bigwmdisplay/ui.py:783
+#: bigwmdisplay/ui.py:1016
 msgid "Model"
 msgstr ""
 
-#: bigwmdisplay/ui.py:784
+#: bigwmdisplay/ui.py:1017
 msgid "Serial"
 msgstr ""
 
-#: bigwmdisplay/ui.py:784 bigwmdisplay/ui.py:797
+#: bigwmdisplay/ui.py:1017 bigwmdisplay/ui.py:1030
 msgid "not informed"
 msgstr ""
 
-#: bigwmdisplay/ui.py:785
+#: bigwmdisplay/ui.py:1018
 msgid "Connector"
 msgstr ""
 
-#: bigwmdisplay/ui.py:786
+#: bigwmdisplay/ui.py:1019
 msgid "Native"
 msgstr ""
 
-#: bigwmdisplay/ui.py:787
+#: bigwmdisplay/ui.py:1020
 msgid "Current"
 msgstr ""
 
-#: bigwmdisplay/ui.py:788
+#: bigwmdisplay/ui.py:1021
 msgid "off"
 msgstr ""
 
-#: bigwmdisplay/ui.py:795 bigwmdisplay/ui.py:797
+#: bigwmdisplay/ui.py:1028 bigwmdisplay/ui.py:1030
 msgid "Size"
 msgstr ""
 
-#: bigwmdisplay/ui.py:795
+#: bigwmdisplay/ui.py:1028
 #, python-format
 msgid "%d × %d mm (%.1f″)"
 msgstr ""
 
-#: bigwmdisplay/ui.py:798
+#: bigwmdisplay/ui.py:1031
 msgid "Year"
 msgstr ""
 
-#: bigwmdisplay/ui.py:821
+#: bigwmdisplay/ui.py:1054
 #, python-format
 msgid "EDID (%d bytes)"
 msgstr ""
 
-#: bigwmdisplay/ui.py:825
+#: bigwmdisplay/ui.py:1058
 msgid "EDID: not available"
 msgstr ""
 
-#: bigwmdisplay/ui.py:984
+#: bigwmdisplay/ui.py:1217
 msgid "Display Resolution"
 msgstr ""
 
-#: bigwmdisplay/ui.py:987
+#: bigwmdisplay/ui.py:1220
 msgid ""
 "Monitors of the Big WindowMaker sessions: resolution, layout, profiles and a "
 "safe way back, on X11 and Wayland."
 msgstr ""
 
-#: bigwmdisplay/ui.py:992
+#: bigwmdisplay/ui.py:1225
 msgid "Repository on GitHub"
 msgstr ""
 
-#: bigwmdisplay/ui.py:993
+#: bigwmdisplay/ui.py:1226
 msgid "Maintainers of Big WindowMaker"
 msgstr ""
 
-#: bigwmdisplay/ui.py:996
+#: bigwmdisplay/ui.py:1229
 msgid "Special thanks"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1035
+#: bigwmdisplay/ui.py:1268
 msgid ""
 "This profile no longer fits these monitors (a mode it uses is not announced "
 "any more)."
 msgstr ""
 
-#: bigwmdisplay/ui.py:1045 bigwmdisplay/ui.py:1096
+#: bigwmdisplay/ui.py:1278 bigwmdisplay/ui.py:1329
 msgid "Cancel"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1046
+#: bigwmdisplay/ui.py:1279
 msgid "OK"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1052
+#: bigwmdisplay/ui.py:1285
 msgid "Profile name:"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1061
+#: bigwmdisplay/ui.py:1294
 msgid "Save profile"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1078
+#: bigwmdisplay/ui.py:1311
 msgid "Rename profile"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1094
+#: bigwmdisplay/ui.py:1327
 #, python-format
 msgid "Delete the profile \"%s\"?"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1094
+#: bigwmdisplay/ui.py:1327
 msgid "saved automatically"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1116
+#: bigwmdisplay/ui.py:1349
 #, python-format
 msgid "The configuration was refused in the test: %s"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1122
+#: bigwmdisplay/ui.py:1355
 #, python-format
 msgid "Could not start the revert guard, nothing was changed: %s"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1129
+#: bigwmdisplay/ui.py:1362
 #, python-format
 msgid "Applying failed (%s); the previous configuration is back."
 msgstr ""
 
-#: bigwmdisplay/ui.py:1134 bigwmdisplay/ui.py:1144
+#: bigwmdisplay/ui.py:1367 bigwmdisplay/ui.py:1377
 msgid "Keep these display settings?"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1137
+#: bigwmdisplay/ui.py:1370
 msgid "Revert"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1138
+#: bigwmdisplay/ui.py:1371
 msgid "Keep"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1156
+#: bigwmdisplay/ui.py:1389
 #, python-format
 msgid "Reverting to the previous configuration in %d second."
 msgid_plural "Reverting to the previous configuration in %d seconds."
 msgstr[0] ""
 msgstr[1] ""
 
-#: bigwmdisplay/ui.py:1178
+#: bigwmdisplay/ui.py:1411
 msgid ""
 "The confirmation came too late; the previous configuration was restored."
 msgstr ""
 
-#: bigwmdisplay/ui.py:1186
+#: bigwmdisplay/ui.py:1419
 msgid "Configuration kept and saved for this set of monitors."
 msgstr ""
 
-#: bigwmdisplay/ui.py:1191
+#: bigwmdisplay/ui.py:1424
 msgid "Could not restore the previous configuration automatically."
 msgstr ""
 
-#: bigwmdisplay/ui.py:1193
+#: bigwmdisplay/ui.py:1426
 msgid "The previous configuration was restored."
 msgstr ""
 
-#: bigwmdisplay/ui.py:1329
+#: bigwmdisplay/ui.py:1562
 msgid "Off:"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1417 bigwmdisplay/backend.py:112
+#: bigwmdisplay/ui.py:1650 bigwmdisplay/backend.py:112
 msgid "primary"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1419
+#: bigwmdisplay/ui.py:1652
 #, python-format
 msgid "mirrors %s"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1457
+#: bigwmdisplay/ui.py:1690
 msgid "Drag to place; arrows move 1 pixel (Shift: 10)"
 msgstr ""
 
-#: bigwmdisplay/ui.py:1478
+#: bigwmdisplay/ui.py:1711
 #, python-format
 msgid "%s at %d, %d"
 msgstr ""
