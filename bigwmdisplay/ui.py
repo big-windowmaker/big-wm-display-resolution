@@ -593,6 +593,7 @@ class MainWindow(Gtk.ApplicationWindow):
         """Aba Inatividade: o tempo do bloqueio (as duas sessões), vídeos e
         jogos que pedem a tela ligada, o controle como atividade."""
         self.idle_conf = idle.load()
+        self._idle_save_error = None
         self._idle_loading = True
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         page.set_border_width(8)
@@ -747,10 +748,13 @@ class MainWindow(Gtk.ApplicationWindow):
         try:
             idle.save(conf)
         except (OSError, ValueError) as e:
-            self.idle_status.set_text(_("Could not save %(file)s: %(error)s") % {"file": idle.conf_path(),
-                                                                               "error": e})
-            return
-        self.idle_conf = conf
+            # O aviso fica (também no Atualizar e ao voltar à aba) até uma
+            # gravação dar certo: o que está na tela não está valendo.
+            self._idle_save_error = _("Could not save %(file)s: %(error)s") % {"file": idle.conf_path(),
+                                                                             "error": e}
+        else:
+            self._idle_save_error = None
+            self.idle_conf = conf
         self._refresh_idle_status()
 
     def _on_idle_defaults(self, _b):
@@ -780,6 +784,8 @@ class MainWindow(Gtk.ApplicationWindow):
         else:
             names = sorted({"%s (%s)" % (app, reason) if reason else app for app, reason in found})
             text = _("Keeping the screen on for: %s") % ", ".join(names)
+        if self._idle_save_error:
+            text = self._idle_save_error + "\n" + text
         self.idle_status.set_text(text)
 
     def _fit_to_screen(self):

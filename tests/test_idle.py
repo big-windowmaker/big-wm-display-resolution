@@ -111,3 +111,64 @@ def test_can_suspend_without_bus(monkeypatch):
         raise GLib.Error("sem barramento")
     monkeypatch.setattr(Gio, "bus_get_sync", no_bus)
     assert idle.can_suspend(timeout_ms=200) is None
+
+
+def test_save_error_stays_until_a_save_works(monkeypatch, tmp_path):
+    """Uma gravação que falhou continua avisada (Atualizar, voltar à aba) até
+    uma dar certo: o que está na tela não está valendo."""
+    from bigwmdisplay import ui
+
+    class Combo:
+        def __init__(self, v):
+            self.v = v
+
+        def get_active_id(self):
+            return str(self.v)
+
+        def set_sensitive(self, _s):
+            pass
+
+    class Check:
+        def __init__(self, v):
+            self.v = v
+
+        def get_active(self):
+            return self.v
+
+        def set_sensitive(self, _s):
+            pass
+
+    class Label:
+        text = ""
+
+        def set_text(self, t):
+            self.text = t
+
+    w = ui.MainWindow.__new__(ui.MainWindow)
+    w.idle_conf = dict(D)
+    w._idle_loading = False
+    w._idle_save_error = None
+    w.combo_screen_off, w.idle_combo = Combo(60), Combo(60)
+    w.combo_suspend, w.combo_fade = Combo(0), Combo(30)
+    w.chk_fade, w.chk_lock_suspend = Check(True), Check(True)
+    w.chk_inhibit, w.chk_gamepad = Check(True), Check(True)
+    w.idle_status = Label()
+    monkeypatch.setattr(idle, "inhibitors", lambda: [])
+    monkeypatch.setattr(idle, "conf_path", lambda: str(tmp_path / "idle.conf"))
+
+    def refuse(_conf):
+        raise OSError("somente leitura")
+
+    monkeypatch.setattr(idle, "save", refuse)
+    ui.MainWindow._on_idle_changed(w)
+    assert "somente leitura" in w.idle_status.text
+    assert w.idle_conf == D
+    ui.MainWindow._refresh_idle_status(w)
+    assert "somente leitura" in w.idle_status.text
+
+    saved = []
+    monkeypatch.setattr(idle, "save", saved.append)
+    ui.MainWindow._on_idle_changed(w)
+    assert saved and saved[0]["LockAfter"] == 60
+    assert "somente leitura" not in w.idle_status.text
+    assert w.idle_conf["LockAfter"] == 60
