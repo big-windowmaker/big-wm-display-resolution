@@ -507,6 +507,9 @@ msgid_plural "Reverting to the previous configuration in %d seconds."
 msgstr[0] "Voltando à configuração anterior em %d segundo."
 msgstr[1] "Voltando à configuração anterior em %d segundos."
 
+msgid "Applied. Keep the new configuration, or it goes back to the previous one."
+msgstr "Aplicado. Mantenha a nova configuração, ou ela volta à anterior."
+
 msgid "The confirmation came too late; the previous configuration was restored."
 msgstr "A confirmação chegou tarde demais; a configuração anterior foi restaurada."
 

@@ -1225,6 +1225,9 @@ class MainWindow(Gtk.ApplicationWindow):
         d = Gtk.AboutDialog(transient_for=self, modal=True)
         d.set_program_name(_("Display Resolution"))
         d.set_version(VERSION)
+        # O título do GTK ("Sobre o %s", refeito a cada nome ou versão) não
+        # concorda com "Monitores".
+        d.set_title(_("About"))
         d.set_logo_icon_name("big-wm-display-resolution")
         d.set_comments(_("Monitors of the Big WindowMaker sessions: resolution, layout, profiles and "
                          "a safe way back, on X11 and Wayland."))
@@ -1402,6 +1405,7 @@ class MainWindow(Gtk.ApplicationWindow):
 
         tick()
         timer = GLib.timeout_add_seconds(1, tick)
+        self._message(_("Applied. Keep the new configuration, or it goes back to the previous one."))
         dlg.show_all()
         _center_on_primary(dlg)
         self._confirming = True
