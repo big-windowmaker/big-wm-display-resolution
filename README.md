@@ -197,8 +197,8 @@ anuncia).
 
 **Perfis**
 
-- Ficam em `~/.config/big-wm/display-resolution/profiles.json` (JSON legível), com a última versão boa
-  em `profiles.json.bak`, usada se o principal quebrar.
+- Ficam em `~/.config/big-wm/display-resolution/profiles.json` (JSON legível). Cada gravação guarda a
+  versão anterior em `profiles.json.bak`, usada se o principal quebrar.
 - **Salvar como…**, **Renomear…** e **Excluir** na linha **Perfil**; o perfil mantido depois de
   "Manter" volta no login e quando aquele conjunto de monitores é conectado.
 - Na sessão X11, o `startbigwm` chama o `big-wm-monitors --restore` antes do Window Maker, para ele já
@@ -245,12 +245,13 @@ no repositório big-wm.
   do conector.
 - **O que ele fez:** cada perfil aplicado, e cada falha, vai para o diário com a etiqueta
   `big-wm-display-resolution`: `journalctl -b -t big-wm-display-resolution`.
-- **`profiles.json` quebrado:** o programa usa o `profiles.json.bak`, a última versão boa.
+- **`profiles.json` quebrado:** o programa usa o `profiles.json.bak`, a versão de antes da última
+  gravação (depois da primeira gravação ainda não há cópia, e os perfis começam vazios).
 - **Texto maior no X11:** o X11 não tem escala por monitor; use a escala do GTK/Qt.
 
 Ainda com problema? Abra uma
 [issue](https://github.com/big-windowmaker/big-wm-display-resolution/issues) com a sessão (X11 ou
-Wayland) e a saída de `big-wm-display-resolution --show`.
+Wayland) e a saída de `big-wm-display-resolution --show`, sem os números de série dos monitores.
 
 ## 🤝 Contribuir
 
@@ -282,9 +283,9 @@ GPL-2.0-or-later. Veja [LICENSE](LICENSE).
 XRandR) and Wayland (wlmaker, wlr-output-management) sessions. It draws the monitors to scale, offers
 only the modes each monitor announces, and shows the monitor information (manufacturer, model, serial
 number, native and current modes, size, EDID). Profiles are applied at login and on hotplug, through
-events with no polling. Every change asks "Keep these display settings?" and reverts by itself after 15 s,
-from a separate watchdog process. The Inactivity tab sets when the screen turns off, locks and
-suspends, for both sessions.
+events with no polling. Every change applied in the window asks "Keep these display settings?" and reverts by itself after 15 s,
+from a separate watchdog process. The Inactivity tab sets when the screen locks and suspends in
+both sessions, and when it turns off on X11 (on Wayland the monitor stays on).
 
 - **Install:** it ships with the Big WindowMaker ISO. On another Manjaro or BigLinux, enable the signed
   [`[big-wm]` repository](https://github.com/big-windowmaker/repo#ativar), then run
