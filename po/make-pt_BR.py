@@ -9,6 +9,7 @@ T = {
  "Display Resolution": "Monitores",
  "Monitors of the Big WindowMaker sessions: resolution, layout, profiles and a safe way back, on X11 and Wayland.": "Monitores das sessões do Big WindowMaker: resolução, disposição, perfis e volta segura, no X11 e no Wayland.",
  "Repository on GitHub": "Repositório no GitHub",
+ "Applied. Keep the new configuration, or it goes back to the previous one.": "Aplicado. Mantenha a nova configuração, ou ela volta à anterior.",
  "Maintainers of Big WindowMaker": "Mantenedores do Big WindowMaker",
  "Special thanks": "Agradecimentos especiais",
  "The monitors were reconfigured by another program; your changes were kept and not applied yet.": "Os monitores foram reconfigurados por outro programa; as suas alterações continuam aqui, ainda não aplicadas.",

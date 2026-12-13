@@ -38,6 +38,10 @@ def P_(singular, plural, n):
 # perfil do conjunto; a janela relê depois disso.
 HOTPLUG_SETTLE_MS = 1500
 
+# Em 1060 px cabem os ajustes e as Informações lado a lado, com os valores
+# numa linha; numa tela menor os valores quebram a linha.
+WINDOW_WIDTH = 1060
+
 PALETTES = {
     "light": dict(bg="#aeaaae", fg="#000000", light="#ffffff", dark="#515551", field="#c9c6c9",
                   note="#ffffd2", note_fg="#000000", sel="#ffffff", disabled="#6a666a",
@@ -222,7 +226,7 @@ class MainWindow(Gtk.ApplicationWindow):
         super().__init__(application=app, title="Big WM Display Resolution")
         self.set_name("bwmdr")
         self.set_icon_name("big-wm-display-resolution")
-        self.set_default_size(820, 640)
+        self.set_default_size(WINDOW_WIDTH, 640)
         self.provider = Gtk.CssProvider()
         Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), self.provider,
                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
@@ -794,7 +798,7 @@ class MainWindow(Gtk.ApplicationWindow):
         mon = display.get_primary_monitor() or (display.get_monitor(0) if display.get_n_monitors() else None)
         if mon is not None:
             area = mon.get_workarea()
-            self.set_default_size(min(820, area.width - 20), min(660, area.height - 40))
+            self.set_default_size(min(WINDOW_WIDTH, area.width - 20), min(660, area.height - 40))
 
     def _key(self, text):
         lab = Gtk.Label(label=text, xalign=1)
@@ -1040,11 +1044,11 @@ class MainWindow(Gtk.ApplicationWindow):
         if not getattr(self, "info_values", None):
             self.info_values = []
             for i, (k, _v) in enumerate(rows):
-                kl = Gtk.Label(label=k + ":", xalign=1)
+                kl = Gtk.Label(label=k + ":", xalign=1, yalign=0)
                 kl.get_style_context().add_class("key")
                 vl = Gtk.Label(xalign=0, selectable=True)
                 vl.set_can_focus(False)
-                vl.set_ellipsize(Pango.EllipsizeMode.END)
+                vl.set_line_wrap(True)
                 vl.set_max_width_chars(22)
                 self.info_grid.attach(kl, 0, i, 1, 1)
                 self.info_grid.attach(vl, 1, i, 1, 1)
@@ -1052,7 +1056,6 @@ class MainWindow(Gtk.ApplicationWindow):
             self.info_grid.show_all()
         for vl, (_k, v) in zip(self.info_values, rows, strict=True):
             vl.set_text(v)
-            vl.set_tooltip_text(v)
         if e is not None:
             h = e.hex()
             self.edid_view.get_buffer().set_text("\n".join(h[i:i + 32] for i in range(0, len(h), 32)))
@@ -1222,6 +1225,9 @@ class MainWindow(Gtk.ApplicationWindow):
         d = Gtk.AboutDialog(transient_for=self, modal=True)
         d.set_program_name(_("Display Resolution"))
         d.set_version(VERSION)
+        # O título do GTK ("Sobre o %s", refeito a cada nome ou versão) não
+        # concorda com "Monitores".
+        d.set_title(_("About"))
         d.set_logo_icon_name("big-wm-display-resolution")
         d.set_comments(_("Monitors of the Big WindowMaker sessions: resolution, layout, profiles and "
                          "a safe way back, on X11 and Wayland."))
@@ -1399,6 +1405,7 @@ class MainWindow(Gtk.ApplicationWindow):
 
         tick()
         timer = GLib.timeout_add_seconds(1, tick)
+        self._message(_("Applied. Keep the new configuration, or it goes back to the previous one."))
         dlg.show_all()
         _center_on_primary(dlg)
         self._confirming = True
