@@ -3,8 +3,8 @@
 # Big WindowMaker: https://github.com/big-windowmaker
 #
 # Big WM Display Resolution: monitores das sessões X11 e Wayland do Big
-# WindowMaker. Pacote próprio (repositório próprio); o big-wm-session e o
-# big-wm-wayland dependem dele. Para compilar a cópia local:
+# WindowMaker. Pacote próprio (repositório próprio); o big-wm-session depende
+# dele. Para compilar a cópia local:
 #   BWMDR_SOURCE="git+file://$PWD/.." makepkg
 
 pkgname=big-wm-display-resolution
