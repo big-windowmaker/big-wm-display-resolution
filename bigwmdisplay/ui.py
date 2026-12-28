@@ -264,6 +264,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self._start_watcher()
         self.connect("destroy", lambda *_a: self._stop_watcher())
         self.reload()
+        self.get_child().show_all()
         self._fit_to_screen()
         self.show_all()
         self._update_controls()
@@ -335,6 +336,7 @@ class MainWindow(Gtk.ApplicationWindow):
 
     def _monitors_settled(self):
         self._hotplug_timer = 0
+        self._fit_to_screen()
         if self._confirming:
             # "Manter estas configurações?" aberto: quem muda é a própria
             # janela, que relê tudo depois da resposta.
@@ -384,24 +386,17 @@ class MainWindow(Gtk.ApplicationWindow):
     def _build(self):
         top = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         self.add(top)
-        scroller = Gtk.ScrolledWindow()
-        scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-        # barra fixa ao lado do conteúdo, como no WINGs (não a "overlay",
-        # que some e fica por cima dos controles)
-        scroller.set_overlay_scrolling(False)
-        scroller.set_propagate_natural_height(True)
         # Abas: Monitores e Inatividade (quando a tela bloqueia e o que a
         # mantém ligada). Aplicar e Restaurar valem só para os monitores; a
         # Inatividade grava cada mudança na hora.
         self.notebook = Gtk.Notebook()
         self.notebook.set_show_border(False)
         top.pack_start(self.notebook, True, True, 0)
-        self.notebook.append_page(scroller, Gtk.Label(label=_("Monitors")))
-        self.notebook.append_page(self._build_idle(), Gtk.Label(label=_("Inactivity")))
-        self.notebook.connect("switch-page", self._on_page)
         outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         outer.set_border_width(8)
-        scroller.add(outer)
+        self.notebook.append_page(self._scrolled(outer), Gtk.Label(label=_("Monitors")))
+        self.notebook.append_page(self._scrolled(self._build_idle()), Gtk.Label(label=_("Inactivity")))
+        self.notebook.connect("switch-page", self._on_page)
         self._bottom = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         self._bottom.set_border_width(8)
         top.pack_end(self._bottom, False, False, 0)
@@ -450,7 +445,7 @@ class MainWindow(Gtk.ApplicationWindow):
         outer.pack_start(crow, False, False, 0)
 
         # Ajustes e informações
-        body = Gtk.Box(spacing=8)
+        body = self.body = Gtk.Box(spacing=8)
         outer.pack_start(body, False, False, 0)
 
         self.settings_frame = Gtk.Frame(label=_("Monitor"))
@@ -592,6 +587,17 @@ class MainWindow(Gtk.ApplicationWindow):
         brow.pack_end(self.btn_close, False, False, 0)
         brow.pack_end(self.btn_apply, False, False, 0)
         self._bottom.pack_start(brow, False, False, 0)
+
+    def _scrolled(self, page):
+        """A página rola na vertical quando a tela é menor que ela."""
+        scroller = Gtk.ScrolledWindow()
+        scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        # barra fixa ao lado do conteúdo, como no WINGs (não a "overlay",
+        # que some e fica por cima dos controles)
+        scroller.set_overlay_scrolling(False)
+        scroller.set_propagate_natural_height(True)
+        scroller.add(page)
+        return scroller
 
     def _build_idle(self):
         """Aba Inatividade: o tempo do bloqueio (as duas sessões), vídeos e
@@ -795,10 +801,23 @@ class MainWindow(Gtk.ApplicationWindow):
     def _fit_to_screen(self):
         """Nunca maior que a área útil do monitor (telas pequenas rolam)."""
         display = Gdk.Display.get_default()
-        mon = display.get_primary_monitor() or (display.get_monitor(0) if display.get_n_monitors() else None)
-        if mon is not None:
-            area = mon.get_workarea()
-            self.set_default_size(min(WINDOW_WIDTH, area.width - 20), min(660, area.height - 40))
+        window = self.get_window()
+        mon = (display.get_monitor_at_window(window) if window else display.get_primary_monitor()) or \
+            (display.get_monitor(0) if display.get_n_monitors() else None)
+        if mon is None:
+            return
+        area = mon.get_workarea()
+        width, height = min(WINDOW_WIDTH, area.width - 20), min(660, area.height - 40)
+        # Sem largura para os dois quadros, as Informações descem.
+        self.body.set_orientation(Gtk.Orientation.HORIZONTAL)
+        if self.get_preferred_width()[0] > width:
+            self.body.set_orientation(Gtk.Orientation.VERTICAL)
+        if window is None:
+            self.set_default_size(width, height)
+        elif not self.is_maximized():
+            now = self.get_size()
+            if now.width > width or now.height > height:
+                self.resize(min(now.width, width), min(now.height, height))
 
     def _key(self, text):
         lab = Gtk.Label(label=text, xalign=1)
